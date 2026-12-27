@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "notes": [
+    {
+      "id": "001",
+      "title": "Can you inherit someone else’s taste?",
+      "question": "How can I pass on editorial judgment without teaching someone to copy my style?",
+      "tags": [
+        "taste",
+        "collaboration",
+        "experiments"
+      ],
+      "related": [],
+      "note": "notes/001/README.md",
+      "exercise": "notes/001/try.md",
+      "backlinks": []
+    }
+  ]
+}
