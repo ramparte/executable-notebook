@@ -14,4 +14,4 @@ Maybe you missed it. Or maybe you looked in the window, saw two people having a 
 
 One of the pleasures of wandering around is getting to change your mind about what you want.
 
-[Browse the notebook](../../INDEX.md)
+[Read the essay on Substack](https://executablenotebook.substack.com/p/how-good-do-you-want-the-advice-to) · [Browse the notebook](../../INDEX.md)
