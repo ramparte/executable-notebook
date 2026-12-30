@@ -13,6 +13,24 @@
       "related": [],
       "note": "notes/001/README.md",
       "exercise": "notes/001/try.md",
+      "backlinks": [
+        "002"
+      ]
+    },
+    {
+      "id": "002",
+      "title": "How good do you want the advice to be?",
+      "question": "Does a discovery still feel like mine if my assistant arranged it?",
+      "tags": [
+        "recommendations",
+        "agency",
+        "travel"
+      ],
+      "related": [
+        "001"
+      ],
+      "note": "notes/002/README.md",
+      "exercise": "notes/002/try.md",
       "backlinks": []
     }
   ]

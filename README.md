@@ -2,6 +2,10 @@
 
 [Read on Substack](https://executablenotebook.substack.com/) · [Browse by question](INDEX.md) · [Search locally](#search-locally)
 
+**[002 · How good do you want the advice to be?](notes/002/README.md)**
+
+[Reshape](reshape.md) · [Apply](apply.md) · [Challenge](challenge.md) · [Experiment](notes/002/try.md) · [Connect](connect.md)
+
 **[001 · Can you inherit someone else’s taste?](notes/001/README.md)**
 
 [Reshape](reshape.md) · [Apply](apply.md) · [Challenge](challenge.md) · [Experiment](notes/001/try.md) · [Connect](connect.md)

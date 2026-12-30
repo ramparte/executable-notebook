@@ -18,4 +18,4 @@ A changed answer doesn’t count as a win. Did it get closer to your actual choi
 
 One complication: you might have cut the sentence because you had six inches of column space. A collaborator who learns your taste from that edit has just acquired a very strong opinion about the width of a newspaper.
 
-[Browse the notebook](../../INDEX.md)
+[Read the essay on Substack](https://executablenotebook.substack.com/p/can-you-inherit-someone-elses-taste) · [Browse the notebook](../../INDEX.md)
