@@ -12,4 +12,4 @@ There’s an interesting catch here. When the next batch comes off the printer, 
 
 So I suspect there’s going to be a LOT of filing going on in this world. Somebody has to keep track of the designs, what got printed, which pieces came from where, and what those little numbers mean. You’d like to be able to fire your agent and have the next one pick up where it left off, too. I’d be pretty picky about how all of that got built.
 
-[Browse the notebook](../../INDEX.md)
+[Read the essay on Substack](https://executablenotebook.substack.com/p/the-number-on-the-bottom-of-the-cup) · [Browse the notebook](../../INDEX.md)
