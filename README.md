@@ -2,6 +2,10 @@
 
 [Read on Substack](https://executablenotebook.substack.com/) · [Browse by question](INDEX.md) · [Search locally](#search-locally)
 
+**[003 · The number on the bottom of the cup](notes/003/README.md)**
+
+[Reshape](reshape.md) · [Apply](apply.md) · [Challenge](challenge.md) · [Experiment](notes/003/try.md) · [Connect](connect.md)
+
 **[002 · How good do you want the advice to be?](notes/002/README.md)**
 
 [Reshape](reshape.md) · [Apply](apply.md) · [Challenge](challenge.md) · [Experiment](notes/002/try.md) · [Connect](connect.md)

@@ -1,0 +1,13 @@
+{
+  "id": "003",
+  "title": "The number on the bottom of the cup",
+  "question": "What should stay put when an agent can build an interface on the spot?",
+  "tags": [
+    "interfaces",
+    "agents",
+    "design"
+  ],
+  "related": [
+    "002"
+  ]
+}

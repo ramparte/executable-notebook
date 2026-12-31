@@ -15,3 +15,13 @@ Linked from: [002 · How good do you want the advice to be?](notes/002/README.md
 Topics: recommendations, agency, travel
 
 See also: [001 · Can you inherit someone else’s taste?](notes/001/README.md)
+
+Linked from: [003 · The number on the bottom of the cup](notes/003/README.md)
+
+## What should stay put when an agent can build an interface on the spot?
+
+[003 · The number on the bottom of the cup](notes/003/README.md) · [Try it](notes/003/try.md)
+
+Topics: interfaces, agents, design
+
+See also: [002 · How good do you want the advice to be?](notes/002/README.md)

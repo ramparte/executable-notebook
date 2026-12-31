@@ -31,6 +31,24 @@
       ],
       "note": "notes/002/README.md",
       "exercise": "notes/002/try.md",
+      "backlinks": [
+        "003"
+      ]
+    },
+    {
+      "id": "003",
+      "title": "The number on the bottom of the cup",
+      "question": "What should stay put when an agent can build an interface on the spot?",
+      "tags": [
+        "interfaces",
+        "agents",
+        "design"
+      ],
+      "related": [
+        "002"
+      ],
+      "note": "notes/003/README.md",
+      "exercise": "notes/003/try.md",
       "backlinks": []
     }
   ]
