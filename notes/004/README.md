@@ -38,4 +38,4 @@ One of the tests I’d try is to give it a problem I’d already solved the hard
 
 I have no idea if an AI can come up with the next Feynman diagrams. I do wonder how many people have a problem that would yield to a much smaller invention, about the size of sliding three clocks sideways, and have never had anybody handy to sit around drawing funny pictures with them all afternoon.
 
-[Browse the notebook](../../INDEX.md)
+[Read the essay on Substack](https://executablenotebook.substack.com/p/can-ai-invent-a-better-way-to-think) · [Browse the notebook](../../INDEX.md)
