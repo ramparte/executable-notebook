@@ -25,3 +25,13 @@ Linked from: [003 · The number on the bottom of the cup](notes/003/README.md)
 Topics: interfaces, agents, design
 
 See also: [002 · How good do you want the advice to be?](notes/002/README.md)
+
+Linked from: [004 · Can AI invent a better way to think about something?](notes/004/README.md)
+
+## Can a different drawing help me solve a problem I haven’t shown the AI?
+
+[004 · Can AI invent a better way to think about something?](notes/004/README.md) · [Try it](notes/004/try.md)
+
+Topics: visualization, reasoning, experiments
+
+See also: [003 · The number on the bottom of the cup](notes/003/README.md)

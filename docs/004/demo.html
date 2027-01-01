@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Can you catch all three greens?</title><style>*{box-sizing:border-box}html{background:#fbfaf5;color:#182f2b;font-family:Georgia,serif}body{margin:0}main{max-width:715px;padding:28px clamp(16px,4vw,36px) 52px;margin:auto}a{color:#086859;text-decoration-thickness:1px;text-underline-offset:3px}h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}h1{font-size:clamp(39px,7vw,62px);margin:32px 0 18px}p,li{font-size:clamp(18px,2.4vw,21px);line-height:1.57}main>p{margin:1.08em 0}main>p:nth-of-type(-n+2){font-size:16px;line-height:1.46;color:#445952}main>p:nth-of-type(2){border-bottom:1px solid #b7c7bd;padding-bottom:24px;margin-bottom:35px}
+.mast,.by,.ride header span,figcaption,.quick,summary,.footer{font:600 12px/1.45 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;color:#37655b}.mast,.by,.quick{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}.mast{border-bottom:2px solid;padding-bottom:14px}.by{font-size:14px;letter-spacing:.01em;margin:18px 0 24px}.mast a{text-decoration:none}figure{margin:34px 0}figure img{width:100%;display:block}figcaption{font-weight:400;font-size:14px;letter-spacing:0;margin-top:9px}figcaption b{font-size:11px;letter-spacing:.09em;margin-right:9px}
+.ride{font:15px/1.45 system-ui,sans-serif;margin:36px 0;border-block:2px solid #284d43;padding:20px 0;scroll-margin:12px}.ride header span{font-size:11px}.ride h2{font-family:Georgia,serif;font-size:clamp(27px,4vw,38px);margin:12px 0}.ride p{font:inherit;margin:12px 0 18px}.ride p.fine,.ride details p{font-size:14px;color:#354e48}.ride button,.copy{font:600 14px/1.2 system-ui,sans-serif;background:none;color:#184d43;min-height:44px;padding:8px 15px;border:1px solid #70968b;border-radius:6px;cursor:pointer}.ride button[aria-pressed=true],.copy{background:#164e43;color:white;border-color:#164e43}.switch{display:flex;gap:6px}.switch button{flex:1}.quick{justify-content:flex-start;letter-spacing:0;font-size:13px}.quick button{padding:6px 13px}#result{background:#e4efe6;padding:12px;line-height:1.55}#result strong{display:inline-block;margin-right:8px}#chart{margin:8px 0}#chart svg{display:block}.adjust{margin:15px 0 8px}.adjust label{display:flex;justify-content:space-between;font-weight:500}.adjust b{font-variant-numeric:tabular-nums}input[type=range]{accent-color:#0c705a;width:100%;margin:0;height:34px;cursor:ew-resize}summary{cursor:pointer;letter-spacing:.01em;font-size:14px;padding:5px 0}.exp{margin-top:42px;padding:22px 0;border-top:2px solid}.exp h2{font-size:34px;margin:.3em 0}.exp p{font-size:17px}#prompt{border-left:3px solid #7eb99b;padding-left:18px}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b14f24;outline-offset:3px}
+@media(max-width:420px){.quick{gap:5px}.quick button,.switch button{padding:6px 9px}.ride{font-size:14px}.by{font-size:12px}.mast{font-size:10px}}
+.static-plate{display:none}@media print{.static-plate{display:block}.ride,.copy,.by a{display:none}figure,.exp{break-inside:avoid}main{padding:0}main>p{font-size:16px}}
+.bonus{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;font-weight:500}.bonus select{background:#fffdf7;color:#164e43;font:inherit;border:1px solid #70968b;border-radius:5px;min-height:44px;padding:6px 14px}.ride header span{display:block}.figure-legend{font:13px system-ui;color:#30574d}.live-note{font:14px system-ui;color:#186250}figure{background:#f2f3e9;padding:18px 16px 13px;border-radius:4px}figure figcaption{border-top:1px solid #bacbbe;padding-top:10px}
+@media(max-width:500px){figure{margin-inline:-8px;padding:10px 8px}figure figcaption{font-size:13px}.bonus select{padding:6px}.ride{scroll-margin:3px}}
+#extra,#pace{scroll-margin-top:min(78vh,640px)}.ride:only-child{margin-top:0}
+@media print{.ride:only-child{display:block}.ride:only-child .quick,.ride:only-child .switch,.ride:only-child input{display:none}}
+</style></head><body><main><section class="ride" id="demo" aria-label="Three traffic lights">
+<header><span>THE EXECUTABLE NOTEBOOK &nbsp; / &nbsp; 004</span><h2>Can you catch all three greens?</h2></header>
+<p>Ride three equal blocks at a steady pace. Pick a departure in the first minute. A cross marks where a red light would interrupt your ride.</p>
+<div class="switch"><button id="normal" aria-pressed="true">Clock time</button><button id="slide" aria-pressed="false">Slide the clocks</button></div>
+<div id="chart"></div>
+<div id="result" role="status"></div>
+<div class="adjust"><label for="start">Leave at <b id="st"></b></label><input id="start" type="range" min="0" max="59" step="1" value="10"></div>
+<div class="adjust"><label for="pace">Seconds per block <b id="pt"></b></label><input id="pace" type="range" min="10" max="40" step="1" value="20"></div>
+<div class="quick">Try a pace <button data-p="20">20 s</button><button data-p="30">30 s</button><button data-p="40">40 s</button></div>
+<div class="bonus"><label for="extra">Add one second of green</label><select id="extra"><option value="0">None</option><option value="1">Light 1</option><option value="2">Light 2</option><option value="3">Light 3</option></select></div>
+<p class="fine" id="how"></p>
+<details><summary>Check the rules</summary><p>In the original setup, each minute Light 1 is green from 20 to 60 seconds, Light 2 from 0 to 40, and Light 3 from 40 through the minute mark to 20. A light turns green at the start of its interval and red at its end. We ignore yellow and the time it takes to cross. An extra second delays the switch to red by one second. Every tick of the sliders is one second.</p></details>
+</section>
+<script>
+function lights(extra=0){
+ const offsets=[20,0,40],mod=x=>((x%60)+60)%60
+ const green=(i,t)=>mod(t-offsets[i])<40+(i+1===extra?1:0)
+ function windows(p) {
+   const good=t=>offsets.every((v,i)=>green(i,t+(i+1)*p))
+   const spans=[]
+   for(let t=0;t<60;t++)if(good(t)){let a=spans.at(-1);if(a && a[1]===t)a[1]++;else spans.push([t,t+1])}
+   return spans
+ }
+ function chart(p,d,k,width=650){
+   const w=Math.max(274,Math.floor(width)),small=w<470,L=small?60:83,R=w-14,W=R-L,H=small?288:320,dy=small?54:60,y=i=>55+i*dy,
+   slide=Math.min(1,k*1.7),end=180-120*Math.max(0,(k*1.7-1)/.7),X=t=>L+t*W/end,ink='#153432',greenC='#097463',redC='#b74227'
+   let str='<svg viewBox="0 0 '+w+' '+H+'" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three lights. '+p+' seconds per block. Departure '+d+' seconds. '+(k===1?'Bands aligned by departure time.':'Arrival times on the clock.')+'">'
+   const push=s=>str+=s
+   const line=(x1,y1,x2,y2,c=ink,b=1,more='')=>push('<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+b+'" '+more+'/>')
+   const txt=(x,y,t,anchor='start',size=12,c=ink,bold=500)=>push('<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="'+bold+'" fill="'+c+'">'+t+'</text>')
+   const rect=(x,y,w,h,c)=>push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>')
+   push('<defs><pattern id="stop" patternUnits="userSpaceOnUse" width="6" height="6"><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#c56850" stroke-width="1" opacity=".58"/></pattern></defs>')
+   let step=end>90?(small?60:30):(small?15:10)
+   for(let n=0;n<=end;n+=step){let x=X(n);line(x,32,x,y(3)+18,'#c6d2c8',.9,'stroke-dasharray="2 4"');txt(x,23,n+'s','middle',small?11:12)}
+   let pass=offsets.map((_,i)=>green(i,d+(i+1)*p)),spans=windows(p)
+   for(let j=0;j<4;j++){
+     const yy=y(j)
+     txt(0,yy-1,j?'Light '+j:'Start','start',small?12:14,ink,650)
+     txt(0,yy+15,(d+j*p)+'s','start',12,j?(pass[j-1]?greenC:redC):ink)
+     if(j===0){
+       line(L,yy,R,yy,'#a7b6ad',1.4)
+       if(k===1) for(let [a,b] of spans)rect(X(a),yy-5,X(b)-X(a),10,greenC)
+       else line(L,yy,X(Math.min(60,end)),yy,ink,3)
+       continue
+     }
+     for(let t=-180;t<365;t+=60){
+       let start=t+offsets[j-1]-j*p*slide
+       const cut=40+(extra===j?1:0)
+       for(let [a,b,c] of [[0,cut,'#8ad5ad'],[cut,60,'#f4cabc']]){
+        let x=Math.max(L,X(start+a)),z=Math.min(R,X(start+b));if(z<=x)continue
+        rect(x,yy-15,z-x,30,c);if(a)rect(x,yy-15,z-x,30,'url(#stop)')
+       }
+     }
+   }
+   if(k===1)for(let [a,b] of spans){
+      push('<rect x="'+X(a)+'" width="'+(X(b)-X(a))+'" y="'+(y(0)-9)+'" height="'+(3*dy+29)+'" fill="#17775b" fill-opacity=".09" stroke="#076b56" stroke-width="1.4" stroke-dasharray="5 3"/>')
+   }
+   let xp=i=>X(d+i*p*(1-slide))
+   for(let j=0;j<3;j++){line(xp(j),y(j),xp(j+1),y(j+1),'#ffffff',5);line(xp(j),y(j),xp(j+1),y(j+1),ink,2.5)}
+   for(let j=0;j<=3;j++){
+    let x=xp(j),yy=y(j),ok=pass[j-1]
+    push('<circle cx="'+x+'" cy="'+yy+'" r="'+(j?10:7)+'" fill="'+(!j?ink:ok?greenC:redC)+'" stroke="white" stroke-width="2"/>')
+    if(j)push('<path transform="translate('+x+' '+yy+')" d="'+(ok?'M-4 0L-1 3L4 -3':'M-3 -3L3 3M-3 3L3 -3')+'" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>')
+   }
+   let by=H-16
+   rect(L,by-10,15,12,'#8ad5ad');txt(L+20,by,'Green')
+   rect(L+72,by-10,15,12,'#f4cabc');rect(L+72,by-10,15,12,'url(#stop)');txt(L+92,by,'Red')
+   if(w>410)txt(R,by,k===1?'Departure time':'Clock time','end',12)
+   return str+'</svg>'
+ }
+ return {chart,green,windows}
+}
+
+;(()=>{
+const q=id=>document.getElementById(id)
+let k=0,target=0,frame=0
+const draw=()=>{q('chart').innerHTML=lights(+q('extra').value).chart(+q('pace').value,+q('start').value,k,q('chart').clientWidth)}
+function render(){
+ const {green,windows}=lights(+q('extra').value), d=+q('start').value,p=+q('pace').value,s=windows(p),n=[0,1,2].filter(i=>green(i,d+(i+1)*p)).length
+ q('pt').textContent=p+' s';q('st').textContent=d+' s'
+ for(let b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',+b.dataset.p===p)
+ q('normal').setAttribute('aria-pressed',!target);q('slide').setAttribute('aria-pressed',!!target)
+ q('result').innerHTML='<strong>'+n+' of 3 green</strong> '+(target?(s.length?'Whole-second departures that work &nbsp; '+s.map(([a,b])=>a===b-1?a+'s':a+'–'+(b-1)+'s').join(' or ')+'.':'No departure catches all three.'):(n===3?'You made it.':'Red at '+[0,1,2].filter(i=>!green(i,d+(i+1)*p)).map(i=>'Light '+(i+1)).join(' and ')+'.'))
+ q('how').textContent=target?'Each row slides left by the time it takes to reach that light ('+[p,2*p,3*p].join(', ')+' seconds). Read down a column to test a departure. Green on the start line marks departures that work.':'Across the top is time since the clock started. Each dot below the start is one block farther along. Slide the clocks to see all possible departures in one minute.'
+ draw()
+}
+function shift(t){
+ cancelAnimationFrame(frame);target=t;let from=k,begin=performance.now();render()
+ const tick=now=>{let f=Math.min(1,(now-begin)/1050);k=from+(target-from)*(f*f*(3-2*f));if(f===1)k=target;draw();if(f<1)frame=requestAnimationFrame(tick)}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){k=t;draw()}else frame=requestAnimationFrame(tick)
+}
+q('slide').onclick=()=>shift(1);q('normal').onclick=()=>shift(0)
+q('extra').onchange=q('start').oninput=q('pace').oninput=render
+for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>{q('pace').value=b.dataset.p;render()}
+new ResizeObserver(draw).observe(q('chart'));render()
+})()
+</script>
+</main></body></html>

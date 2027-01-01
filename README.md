@@ -2,6 +2,10 @@
 
 [Read on Substack](https://executablenotebook.substack.com/) · [Browse by question](INDEX.md) · [Search locally](#search-locally)
 
+**[004 · Can AI invent a better way to think about something?](notes/004/README.md)**
+
+[Reshape](reshape.md) · [Apply](apply.md) · [Challenge](challenge.md) · [Experiment](notes/004/try.md) · [Connect](connect.md)
+
 **[003 · The number on the bottom of the cup](notes/003/README.md)**
 
 [Reshape](reshape.md) · [Apply](apply.md) · [Challenge](challenge.md) · [Experiment](notes/003/try.md) · [Connect](connect.md)

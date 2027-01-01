@@ -49,6 +49,24 @@
       ],
       "note": "notes/003/README.md",
       "exercise": "notes/003/try.md",
+      "backlinks": [
+        "004"
+      ]
+    },
+    {
+      "id": "004",
+      "title": "Can AI invent a better way to think about something?",
+      "question": "Can a different drawing help me solve a problem I haven’t shown the AI?",
+      "tags": [
+        "visualization",
+        "reasoning",
+        "experiments"
+      ],
+      "related": [
+        "003"
+      ],
+      "note": "notes/004/README.md",
+      "exercise": "notes/004/try.md",
       "backlinks": []
     }
   ]
