@@ -32,7 +32,8 @@
       "note": "notes/002/README.md",
       "exercise": "notes/002/try.md",
       "backlinks": [
-        "003"
+        "003",
+        "005"
       ]
     },
     {
@@ -50,7 +51,8 @@
       "note": "notes/003/README.md",
       "exercise": "notes/003/try.md",
       "backlinks": [
-        "004"
+        "004",
+        "005"
       ]
     },
     {
@@ -67,6 +69,23 @@
       ],
       "note": "notes/004/README.md",
       "exercise": "notes/004/try.md",
+      "backlinks": []
+    },
+    {
+      "id": "005",
+      "title": "How long did that take you?",
+      "question": "How can I tell when an AI’s work gets in the way of what I wanted to do?",
+      "tags": [
+        "time",
+        "attention",
+        "design"
+      ],
+      "related": [
+        "002",
+        "003"
+      ],
+      "note": "notes/005/README.md",
+      "exercise": "notes/005/try.md",
       "backlinks": []
     }
   ]

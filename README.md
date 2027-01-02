@@ -2,6 +2,10 @@
 
 [Read on Substack](https://executablenotebook.substack.com/) · [Browse by question](INDEX.md) · [Search locally](#search-locally)
 
+**[005 · How long did that take you?](notes/005/README.md)**
+
+[Reshape](reshape.md) · [Apply](apply.md) · [Challenge](challenge.md) · [Experiment](notes/005/try.md) · [Connect](connect.md)
+
 **[004 · Can AI invent a better way to think about something?](notes/004/README.md)**
 
 [Reshape](reshape.md) · [Apply](apply.md) · [Challenge](challenge.md) · [Experiment](notes/004/try.md) · [Connect](connect.md)
